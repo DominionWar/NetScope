@@ -1,0 +1,6 @@
+/netscope
+/netscope.exe
+*.out
+.env
+.env.*
+/dist/

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Network health report</title>
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#f2f5f9, #071426); --card: light-dark(#fff, #0d2038); --ink: light-dark(#0c1b2e, #e8eff7);
+  --soft: light-dark(#56657a, #93a5bc); --line: light-dark(#d9e1eb, #1d3653); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 "Segoe UI", system-ui, sans-serif; }
+main { max-width: 960px; margin: 0 auto; padding: 36px 20px 60px; }
+h1 { margin: 0; font-size: 28px; }
+h2 { margin: 34px 0 10px; font-size: 17px; }
+p { margin: 6px 0; color: var(--soft); }
+section { overflow-x: auto; border: 1px solid var(--line); border-radius: 4px; background: var(--card); }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { color: var(--soft); font-size: 13px; font-weight: 600; }
+.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.level { white-space: nowrap; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+<h1>Network health report</h1>
+<p>{{.Created.Format "2 January 2006, 15:04"}} UTC. {{if .Addresses}}This report contains addresses and names. Share it with care.{{else}}Addresses and names are left out.{{end}}</p>
+<h2>Findings</h2>
+<section><table>
+{{range .Findings}}<tr><td class="level">{{if eq .Level "ok"}}✓ ok{{else if eq .Level "warning"}}▲ warning{{else if eq .Level "problem"}}✕ problem{{else}}? unknown{{end}}</td><td>{{.Title}}</td><td>{{.Text}}</td></tr>
+{{end}}</table></section>
+{{if .Measurements}}<h2>Round trips</h2>
+<section><table>
+<tr><th>Target</th><th>Method</th><th>Address</th><th class="n">Loss</th><th class="n">Median</th><th class="n">95th percentile</th><th class="n">Jitter</th></tr>
+{{range .Measurements}}<tr><td>{{.Name}}</td><td>{{.Method}}</td><td>{{.Address}}{{if .Error}} ({{.Error}}){{end}}</td><td class="n">{{percent .Stats.Loss}}</td><td class="n">{{ms .Stats.Median}}</td><td class="n">{{ms .Stats.P95}}</td><td class="n">{{ms .Stats.Jitter}}</td></tr>
+{{end}}</table></section>{{end}}
+<h2>Adapters</h2>
+<section><table>
+<tr><th>Name</th><th>Addresses</th><th class="n">MTU</th><th class="n">Received</th><th class="n">Sent</th><th class="n">Errors</th><th class="n">Dropped</th></tr>
+{{range .Adapters}}<tr><td>{{.Name}}</td><td>{{join .Addresses}}</td><td class="n">{{.MTU}}</td>{{with .Counters}}<td class="n">{{bytes .BytesIn}}</td><td class="n">{{bytes .BytesOut}}</td><td class="n">{{.Errors}}</td><td class="n">{{.Dropped}}</td>{{else}}<td class="n" colspan="4">not available</td>{{end}}</tr>
+{{end}}</table></section>
+<h2>Configuration</h2>
+<section><table>
+<tr><td>Default gateways</td><td>{{with .Gateways}}{{join .}}{{else}}none{{end}}</td></tr>
+<tr><td>DNS servers</td><td>{{with .DNSServers}}{{join .}}{{else}}none{{end}}</td></tr>
+</table></section>
+{{if .Connections}}<h2>TCP connections</h2>
+<section><table>
+{{range $state, $count := .Connections}}<tr><td>{{$state}}</td><td class="n">{{$count}}</td></tr>
+{{end}}</table></section>{{end}}
+{{range .Missing}}<p>Not available: {{.}}</p>{{end}}
+</main>
+</body>
+</html>
