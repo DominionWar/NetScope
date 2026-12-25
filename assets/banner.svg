@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-label="NetScope: A quiet look at your own network connection">
+  <rect width="1200" height="300" fill="#071426"/>
+  <g fill="none" stroke="#b6f03c"><path d="M830 150h70l18-62 30 124 26-94 18 50 14-18h50l14-40 22 68 12-28h96" stroke-width="3" opacity=".75"/><path d="M830 90h330M830 210h330" stroke-width="1" stroke-dasharray="2 8" opacity=".35"/></g>
+  <g transform="translate(72 86)"><g fill="none" stroke="#b6f03c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 66h18l9-24 15 48 12-34 6 10h24"/></g></g>
+  <text x="236" y="150" font-family="Bahnschrift,'DIN Alternate','Segoe UI',sans-serif" font-size="66" font-weight="600" fill="#b6f03c">NetScope</text>
+  <text x="238" y="196" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="25" fill="#8da0b8">A quiet look at your own network connection</text>
+</svg>
